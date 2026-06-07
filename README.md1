@@ -1,0 +1,43 @@
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("sales_data.csv")
+
+print("Geospatial Sales Dataset")
+print(df)
+
+# High-demand regions with no store presence
+expansion_candidates = df[
+    (df["DemandLevel"] == "High") &
+    (df["StorePresence"] == "No")
+]
+
+print("\nRecommended Expansion Areas")
+print(expansion_candidates)
+
+# Summary Report
+report = expansion_candidates[
+    ["Region", "Sales", "DemandLevel"]
+]
+
+report.to_csv("expansion_report.csv", index=False)
+
+print("\nExpansion report saved as expansion_report.csv")
+
+# Business Insights
+print("\nKey Insights:")
+print(f"Total Regions Analyzed: {len(df)}")
+print(f"Potential Expansion Locations: {len(expansion_candidates)}")
+
+top_region = expansion_candidates.sort_values(
+    by="Sales",
+    ascending=False
+).iloc[0]["Region"]
+
+print(f"Highest Opportunity Region: {top_region}")
+
+print("\nRecommendations:")
+print("- Open new branches in high-demand regions.")
+print("- Increase marketing in underserved areas.")
+print("- Monitor sales growth trends geographically.")
+print("- Use mapping tools like Folium or Google Maps for visualization.")
